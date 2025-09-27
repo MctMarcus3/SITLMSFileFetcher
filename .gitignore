@@ -1,0 +1,15 @@
+venv
+.idea
+__pycache__
+credentials.json
+config.json
+*pyc
+build
+dist
+NYPLMSFileFetcher.egg-info
+SITLMSFileFetcher.egg-info
+output
+.tmp.driveupload
+.env
+*.log
+test
