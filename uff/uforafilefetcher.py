@@ -7,7 +7,7 @@ from uff.courses import print_courses
 from uff.files import download_files
 from uff.setup_config import setup
 from uff.sync import sync, DOWNLOAD_THREADS
-from uff.utils import get_config
+from uff.utils import get_config, remove_secrets
 
 
 def show_help(commands):
@@ -71,7 +71,9 @@ def run():
             download_files(brightspace_api, course_id, output_dir, download_pool)
     elif command == "sync":
         config = get_config(args[2])
+        remove_secrets(args[2])
         sync(config)
+
     else:
         show_help(commands)
 

@@ -1,6 +1,6 @@
 import traceback
-
 from uff.ufora_login import get_session
+import keyring
 
 ufora = "https://xsite.singaporetech.edu.sg"
 root = f"{ufora}/d2l/api"
@@ -13,12 +13,11 @@ class APIError(Exception):
 
 
 class BrightspaceAPI:
-
     def __init__(self, email=None, password=None, otc_secret=None, browser=None):
         self._session = None
         self.email = email
-        self.password = password
-        self.otc_secret = otc_secret
+        self.password = self.get_keyring("password", password)
+        self.otc_secret = self.get_keyring("otc_secret", otc_secret)
         self.browser = browser
         try:
             self.session = get_session(
@@ -27,6 +26,14 @@ class BrightspaceAPI:
             print(traceback.format_exc())
             raise APIError("No session could be created. Please make sure your credentials are correct")
 
+    @staticmethod
+    def get_keyring(data_type, secret=None):
+        system_name = "filefetcher"
+        if secret is not None:
+            keyring.set_password(system_name, data_type, secret)
+        return keyring.get_password(system_name, data_type)
+        
+        
     @staticmethod
     def from_config(config):
         credentials = config["credentials"]

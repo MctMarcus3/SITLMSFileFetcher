@@ -11,21 +11,22 @@ from uff.ufora_login import get_session
 def setup():
     driverless, browser, session = False, False, None
     email, password, otc_secret, session = None, None, None, None
-    driverless = inquirer.confirm(message="Driverless Setup without Selerium?", default=False).execute()
-    if not driverless: 
-        email = inquirer.text(message="What's your email address").execute()
-        password = inquirer.secret(message="What's your password").execute()
-        # otc_secret = inquirer.secret(message="What's your 2FA secret?", default="").execute()
-        session = get_session(email, password, otc_secret)
-    browserSetup = inquirer.confirm(message="Setup Browser?", default=False).execute()
-    if browserSetup:
-        browser = inquirer.select(message="What's your browser (Used to get cookie from brightspace)?", choices=[
-                                                                          "Chrome",
-                                                                          "Firefox",
-                                                                          "Edge",
-                                                                          "Opera",
-                                                                          "Chromium"]).execute()
-        inquirer.confirm(message=f"Ensure that you are logged in to {browser}", default=False).execute()
+    # driverless = inquirer.confirm(message="Driverless Setup without Selerium?", default=False).execute()
+    # if not driverless: 
+    email = inquirer.text(message="What's your email address").execute()
+    password = inquirer.secret(message="What's your password").execute()
+    #     # otc_secret = inquirer.secret(message="What's your 2FA secret?", default="").execute()
+    session = get_session(email, password, otc_secret)
+    # browserSetup = inquirer.confirm(message="Setup Browser?", default=False).execute()
+   
+    # if browserSetup:
+    #     browser = inquirer.select(message="What's your browser (Used to get cookie from brightspace)?", choices=[
+    #                                                                       "Chrome",
+    #                                                                       "Firefox",
+    #                                                                       "Edge",
+    #                                                                       "Opera",
+    #                                                                       "Chromium"]).execute()
+    #     inquirer.confirm(message=f"Ensure that you are logged in to {browser}", default=False).execute()
         # session = get_session(browser=browser)
 
     if session is None:
@@ -53,8 +54,8 @@ def setup():
             "courses": course_ids,
             "credentials": {
                 "email": email,
-                "password": password,
-                "otc_secret": otc_secret,
+                "password": None,
+                "otc_secret": None,
                 "browser": browser
             }
         }, indent=4))

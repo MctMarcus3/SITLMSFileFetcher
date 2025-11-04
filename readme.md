@@ -1,6 +1,6 @@
 # NYPLMSFileFetcher
 
-A multithreaded Python tool to download files from [POLITEMall](https://politemall.polite.edu.sg) (Brightspace) automatically using the BrightSpace API.
+A multithreaded Python tool to download files from [xSiTe](https://xsite.singaporetech.edu.sg) (Brightspace) automatically using the BrightSpace API.
 Supports 2FA .
 
 Extra features:
@@ -14,14 +14,14 @@ Extra features:
 ```
 sudo apt install wkhtmltopdf # Optional
 sudo apt install unoconv # Optional
-git clone https://github.com/Mctmarcus3/NYPLMSFileFetcher
-cd NYPLMSFileFetcher
+git clone https://github.com/Mctmarcus3/SITLMSfilefetcher
+cd sitlmsfilefetcher
 pip3 install .
 ```
 
 You can now run the setup.
 ```
-nyplmsfilefetcher setup
+sitlmsfilefetcher setup
 ```
 
 ![](images/setup.png)
@@ -42,12 +42,12 @@ pip install -e .
 Will sync the configured courses to the configured output directory as specified in the config file. This will ignore files that have already been downloaded.
 
 ```
-nyplmsfilefetcher sync <config>
+sitlmsfilefetcher sync <config>
 ```
 
 ![](images/sync.png)
 
-Config files can be generated with `nyplmsfilefetcher setup`, but can also be manually created following this layout:
+Config files can be generated with `sitlmsfilefetcher setup`, but can also be manually created following this layout:
 
 ```
 {
@@ -59,10 +59,8 @@ Config files can be generated with `nyplmsfilefetcher setup`, but can also be ma
         450000
     ],
     "credentials": {
-        "email": "foo.bar@mymail.nyp.edu.sg",
-        "password": "azerty123",
-        "otc_secret": "pppmmmvvv"
-        "browser": "chrome"
+        "email": "foo.bar@sit.singaporetech.edu.sg",
+        "password": "",
     }
 }
 
@@ -73,7 +71,7 @@ Config files can be generated with `nyplmsfilefetcher setup`, but can also be ma
 
 
 ```
-nyplmsfilefetcher courses <config>
+sitlmsfilefetcher courses <config>
 ```
 
 ### Download course
@@ -82,11 +80,11 @@ Will download a specific course to the specified output directory. Use the previ
 courses.
 
 ```
-nyplmsfilefetcher download <course_id> <config> [output_dir]
+sitlmsfilefetcher download <course_id> <config> [output_dir]
 ```
 
 ### Show help
 
 ```
-nyplmsfilefetcher help
+sitlmsfilefetcher help
 ```

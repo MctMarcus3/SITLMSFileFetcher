@@ -72,3 +72,19 @@ def get_config(config_file):
         print(f"File {config_file} is not a valid json file")
     exit()
 
+def remove_secrets(config_file):
+    try:
+        with open(config_file, "r") as f:
+            config = json.loads(f.read())
+            credential = config.get("credentials")
+            if credential is not None:
+                credential["password"] = None
+                credential["otc_secret"] = None
+            config["credential"] = credential
+        with open(config_file, "w") as f:
+            json.dump(config, f) 
+    except FileNotFoundError:
+        print(f"File {config_file} does not exist")
+    except JSONDecodeError:
+        print(f"File {config_file} is not a valid json file")
+
